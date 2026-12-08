@@ -9,8 +9,8 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
 **Les isos linux télécharger** \
    <ins> _Linux Stable_</ins> \
     - Debian \
-    - Fedora KDE \ 
-    - Proxmox \
+    - Fedora KDE\ 
+    - Proxmox\
     - AntiX \
     - OpenMediaVault \
     - Q4OS Trinity \
