@@ -15,7 +15,9 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - OpenMediaVault \
     - Q4OS Trinity \
     - Alpine Linux \
-    _Linux Rolling Release_
+
+    
+    _Linux Rolling Release_ \
     - Archlinux \
     - Cachy Os \
     - Nix OS KDE \
