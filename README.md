@@ -6,4 +6,20 @@ Par mesure de sécurité je vous déconseille de déployer ce service sur une se
 
 Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un permettant de mettre en place le site web, l'autre pour télécharger les isos et mettre en place l'automatisation des mise a jour de ceux-ci.
 
-** Les isos linux télécharger **
+**Les isos linux télécharger**
+-Debian
+-Fedora KDE
+-Archlinux
+-Cachy Os
+-Nix OS KDE
+-Proxmox
+-Solus
+-OpenSuse
+-Q4OS Trinity
+-Tails
+-Qubes OS
+-Void linux
+-AntiX
+-Alpine Linux
+-OpenMediaVault
+-Gentoo
