@@ -10,21 +10,20 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
    <ins> _Linux Stable :_</ins> \
     - Debian \
     - Fedora KDE \
-    - Proxmox \
     - AntiX \
-    - OpenMediaVault \
     - Q4OS Trinity \
-    - Alpine Linux \
     <ins>_Linux Rolling Release :_ </ins>\
     - Archlinux \
-    - Cachy Os \
+    - Cachy OS \
     - Nix OS KDE \
     - Solus \
-    - OpenSuse \
     - Tails \
     - Void linux \
-    - Qubes OS \
     - Gentoo 
-
+    <ins>Serveur :</ins>
+    - Alpine Linux \
+    - OpenMediaVault \
+    -Proxmox \
+    
 
 <img width="1297" height="1006" alt="image" src="https://github.com/user-attachments/assets/1af98021-9a36-4991-b8f1-beb16b405d40" />
