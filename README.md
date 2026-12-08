@@ -7,7 +7,7 @@ Par mesure de sécurité je vous déconseille de déployer ce service sur une se
 Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un permettant de mettre en place le site web, l'autre pour télécharger les isos et mettre en place l'automatisation des mise a jour de ceux-ci.
 
 **Les isos linux télécharger** \
-    _Linux Stable_ \
+   <ins> _Linux Stable_</ins> \
     - Debian \
     - Fedora KDE \ 
     - Proxmox \
@@ -15,9 +15,7 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - OpenMediaVault \
     - Q4OS Trinity \
     - Alpine Linux \
-
-    
-    _Linux Rolling Release_ \
+    <ins>_Linux Rolling Release_ </ins>\
     - Archlinux \
     - Cachy Os \
     - Nix OS KDE \
