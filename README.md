@@ -19,8 +19,8 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - Solus \
     - Tails \
     - Void linux \
-    - Gentoo 
-    <ins>Serveur :</ins>
+    - Gentoo \
+    <ins>_Serveur :_</ins> \
     - Alpine Linux \
     - OpenMediaVault \
     -Proxmox \
