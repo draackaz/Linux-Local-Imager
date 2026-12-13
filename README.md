@@ -12,6 +12,9 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - Fedora KDE \
     - AntiX \
     - Q4OS Trinity \
+    - FreeBSD \
+    - GhostBSD \
+    - Mageia \
     <ins>_Linux Rolling Release :_ </ins>\
     - Archlinux \
     - Cachy OS \
@@ -24,7 +27,8 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - Alpine Linux \
     - OpenMediaVault \
     - Proxmox \
-    - TrueNas
+    - TrueNas \
+    - Rocky Linux
     
 
 <img width="1297" height="1006" alt="image" src="https://github.com/user-attachments/assets/1af98021-9a36-4991-b8f1-beb16b405d40" />
