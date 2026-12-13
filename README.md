@@ -23,7 +23,8 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     <ins>_Serveur :_</ins> \
     - Alpine Linux \
     - OpenMediaVault \
-    -Proxmox \
+    - Proxmox \
+    - TrueNas
     
 
 <img width="1297" height="1006" alt="image" src="https://github.com/user-attachments/assets/1af98021-9a36-4991-b8f1-beb16b405d40" />
