@@ -34,11 +34,6 @@
 #                     Branche suivie : TRUENAS_BRANCH (défaut 25.10 = « General »,
 #                     recommandée ; mettre 27.0 ou auto pour la plus récente)
 #
-#  BSD :
-#   - FreeBSD       : 15 -> 16 (les 15.1, 15.2... sont ignorées), image disc1
-#   - GhostBSD      : dernière version publiée (MATE par défaut), l'ancienne est
-#                     supprimée après vérification de la nouvelle
-#
 # Vérification : somme SHA256/SHA512 publiée par le projet (toujours) et
 # signature GPG (optionnelle, VERIFY_GPG=1, nécessite les clés dans le trousseau).
 #
@@ -53,9 +48,7 @@
 #   VOID_VARIANT     base | xfce                       (défaut : base)
 #   CACHYOS_EDITION  desktop | handheld               (défaut : desktop)
 #   ROCKY_EDITION    minimal | boot | dvd1            (défaut : minimal)
-#   FREEBSD_EDITION  disc1 | bootonly | dvd1          (défaut : disc1)
 #   MAGEIA_EDITION   Live-Plasma | Live-GNOME | Live-Xfce | classic (défaut : Live-Plasma)
-#   GHOSTBSD_EDITION mate | xfce                      (défaut : mate)
 #   TRUENAS_BRANCH   25.10 | 27.0 | auto              (défaut : 25.10)
 #   TRUENAS_ISO_URL  URL directe d'une ISO TrueNAS (contourne la lecture de la page)
 #   ANTIX_EDITION    full | core | base | net         (défaut : full)
@@ -66,7 +59,7 @@
 #   DEBIAN_BASE, FEDORA_BASE, PROXMOX_BASE, SOLUS_BASE, CACHYOS_BASE,
 #   TAILS_JSON, TAILS_MIRROR, TAILS_KEY_URL, TAILS_KEY_FPR,
 #   ANTIX_LIST, ANTIX_DL, Q4OS_LIST, Q4OS_DL, ALPINE_BASE, OMV_LIST, OMV_DL, OMV_PAGE,
-#   ROCKY_BASE, FREEBSD_BASE, MAGEIA_BASE, GHOSTBSD_BASE, TRUENAS_PAGE,
+#   ROCKY_BASE, MAGEIA_BASE, TRUENAS_PAGE,
 #   GENTOO_BASE, ARCH_BASE, NIXOS_BASE, VOID_BASE
 #                    pour utiliser un autre miroir
 # =============================================================================
@@ -91,9 +84,7 @@ NIXOS_EDITION=${NIXOS_EDITION:-plasma6}
 VOID_VARIANT=${VOID_VARIANT:-base}
 CACHYOS_EDITION=${CACHYOS_EDITION:-desktop}
 ROCKY_EDITION=${ROCKY_EDITION:-minimal}
-FREEBSD_EDITION=${FREEBSD_EDITION:-disc1}
 MAGEIA_EDITION=${MAGEIA_EDITION:-Live-Plasma}
-GHOSTBSD_EDITION=${GHOSTBSD_EDITION:-mate}
 TRUENAS_BRANCH=${TRUENAS_BRANCH:-25.10}
 TRUENAS_ISO_URL=${TRUENAS_ISO_URL:-}
 ANTIX_EDITION=${ANTIX_EDITION:-full}
@@ -106,9 +97,7 @@ DEBIAN_BASE=${DEBIAN_BASE:-https://cdimage.debian.org/debian-cd/current/amd64}
 FEDORA_BASE=${FEDORA_BASE:-https://dl.fedoraproject.org/pub/fedora/linux/releases}
 CACHYOS_BASE=${CACHYOS_BASE:-https://mirror.cachyos.org/ISO}
 ROCKY_BASE=${ROCKY_BASE:-https://dl.rockylinux.org/pub/rocky}
-FREEBSD_BASE=${FREEBSD_BASE:-https://download.freebsd.org/releases/ISO-IMAGES}
 MAGEIA_BASE=${MAGEIA_BASE:-https://ftp.nl.freebsd.org/os/Linux/distr/mageia/iso}
-GHOSTBSD_BASE=${GHOSTBSD_BASE:-https://download.ghostbsd.org/releases/amd64}
 TRUENAS_PAGE=${TRUENAS_PAGE:-https://www.truenas.com/download}
 ANTIX_LIST=${ANTIX_LIST:-https://sourceforge.net/projects/antix-linux/files/Final}
 ANTIX_DL=${ANTIX_DL:-https://downloads.sourceforge.net/project/antix-linux/Final}
@@ -129,12 +118,11 @@ ARCH_BASE=${ARCH_BASE:-https://geo.mirror.pkgbuild.com/iso/latest}
 NIXOS_BASE=${NIXOS_BASE:-https://channels.nixos.org}
 VOID_BASE=${VOID_BASE:-https://repo-default.voidlinux.org/live/current}
 
-# Linux stable | Rolling release | Serveur | BSD
+# Linux stable | Rolling release | Serveur
 readonly ALL_DISTROS=(
   debian fedora antix q4os mageia
   arch cachyos nixos solus tails void gentoo
   alpine omv proxmox rocky truenas
-  freebsd ghostbsd
 )
 SELECTED=("${ALL_DISTROS[@]}")
 DRY_RUN=0
@@ -161,7 +149,6 @@ Usage : isodl.sh [options]
                stable   : debian,fedora,antix,q4os,mageia
                rolling  : arch,cachyos,nixos,solus,tails,void,gentoo
                serveur  : alpine,omv,proxmox,rocky,truenas
-               bsd      : freebsd,ghostbsd
              (défaut : toutes)
   -f         force le re-téléchargement même si le fichier existe
   -n         simulation : indique ce qui serait téléchargé, sans rien faire
@@ -614,7 +601,7 @@ sync_omv() {
 }
 
 # --------------------------------------------------------------------------
-# Rocky Linux, Mageia, TrueNAS, FreeBSD, GhostBSD
+# Rocky Linux, Mageia, TrueNAS
 # --------------------------------------------------------------------------
 sync_rocky() {
   local dir=$DEST_DIR/rocky-linux ed=$ROCKY_EDITION list=$TMP_DIR/rocky.list major="" iso="" base="" m
@@ -742,60 +729,6 @@ sync_truenas() {
 
   # Signature PGP détachée : $iso.gpg (empreinte C8D6 2DEF 767C 1DB0 DFF4 E6EC 358E AA91 12CF 7946)
   process_iso "$dir" "$iso" "$url" "$hash" "$url.gpg"
-  prune_old "$dir" "$iso"
-}
-
-sync_freebsd() {
-  local dir=$DEST_DIR/freebsd ed=$FREEBSD_EDITION list=$TMP_DIR/freebsd.list ver="" major iso="" v sumfile=$TMP_DIR/freebsd.sum hash
-
-  case $ed in disc1|bootonly|dvd1) ;; *) die "FreeBSD : édition inconnue '$ed' (disc1, bootonly ou dvd1)" ;; esac
-
-  fetch "$FREEBSD_BASE/" "$list" || die "FreeBSD : liste des versions inaccessible ($FREEBSD_BASE/)"
-  # Versions X.Y décroissantes : on prend la première qui a une image -RELEASE- (pas de BETA/RC)
-  while IFS= read -r v; do
-    fetch "$FREEBSD_BASE/$v/" "$TMP_DIR/freebsd.ver.list" 2>/dev/null || continue
-    if grep -qF "FreeBSD-${v}-RELEASE-amd64-${ed}.iso" "$TMP_DIR/freebsd.ver.list"; then
-      ver=$v; iso=FreeBSD-${v}-RELEASE-amd64-${ed}.iso; break
-    fi
-  done < <(grep -oE 'href="(\./)?[0-9]+\.[0-9]+/"' "$list" | grep -oE '[0-9]+\.[0-9]+' | sort -rV | uniq || true)
-  [[ -n $iso ]] || die "FreeBSD : aucune image ${ed} -RELEASE- trouvée sur $FREEBSD_BASE"
-  major=${ver%%.*}
-
-  if ((! FORCE)) && compgen -G "$dir/FreeBSD-${major}.*-RELEASE-amd64-${ed}.iso" >/dev/null; then
-    info "FreeBSD $major : déjà téléchargée (les versions $major.x suivantes sont ignorées)"
-    prune_to_current "$dir" "FreeBSD-*-RELEASE-amd64-${ed}.iso"
-    return 0
-  fi
-  info "Nouvelle version majeure de FreeBSD : $major ($iso)"
-
-  fetch "$FREEBSD_BASE/$ver/CHECKSUM.SHA256-FreeBSD-${ver}-RELEASE-amd64" "$sumfile" \
-    || die "FreeBSD : fichier CHECKSUM.SHA256 introuvable pour $ver"
-  hash=$(extract_hash "$sumfile" "$iso")
-  [[ -n $hash ]] || die "FreeBSD : somme introuvable pour $iso"
-
-  # Les sommes sont signées via la page https://www.freebsd.org/releases/ (pas de signature détachée ici)
-  process_iso "$dir" "$iso" "$FREEBSD_BASE/$ver/$iso" "$hash"
-  prune_to_current "$dir" "FreeBSD-*-RELEASE-amd64-${ed}.iso"
-}
-
-sync_ghostbsd() {
-  local dir=$DEST_DIR/ghostbsd ed=$GHOSTBSD_EDITION list=$TMP_DIR/ghostbsd.list ver iso url sumfile=$TMP_DIR/ghostbsd.sha256 hash
-
-  case $ed in mate|xfce) ;; *) die "GhostBSD : édition inconnue '$ed' (mate ou xfce)" ;; esac
-
-  fetch "$GHOSTBSD_BASE/" "$list" || die "GhostBSD : liste des versions inaccessible ($GHOSTBSD_BASE/)"
-  # Dossiers du type 26.3.R15.1p6/ (le format du nom a varié : 26.1-R15.0p2...)
-  ver=$(grep -oE 'href="(\./)?[0-9][A-Za-z0-9._-]*/"' "$list" | sed -E 's/^href="(\.\/)?//; s/\/"$//' | sort -uV | tail -n1 || true)
-  [[ -n $ver ]] || die "GhostBSD : aucune version trouvée sur $GHOSTBSD_BASE"
-  if [[ $ed == xfce ]]; then iso=GhostBSD-${ver}-XFCE.iso; else iso=GhostBSD-${ver}.iso; fi
-  url=$GHOSTBSD_BASE/$ver
-
-  fetch "$url/$iso.sha256" "$sumfile" || die "GhostBSD : fichier .sha256 introuvable ($url/$iso.sha256)"
-  hash=$(extract_hash "$sumfile" "$iso")
-  [[ -n $hash ]] || hash=$(grep -oE '\b[0-9a-fA-F]{64}\b' "$sumfile" | sed -n '1p' | tr 'A-F' 'a-f' || true)
-  [[ -n $hash ]] || die "GhostBSD : somme illisible pour $iso"
-
-  process_iso "$dir" "$iso" "$url/$iso" "$hash"
   prune_old "$dir" "$iso"
 }
 
@@ -1072,8 +1005,6 @@ parse_args() {
              cachy|cachy-os) d=cachyos ;;
              rocky-linux|rockylinux) d=rocky ;;
              truenas-community|truenas-ce|true-nas|truenas-scale) d=truenas ;;
-             ghost-bsd) d=ghostbsd ;;
-             free-bsd) d=freebsd ;;
              antix-linux) d=antix ;;
              q4os-trinity|trinity) d=q4os ;;
              alpine-linux) d=alpine ;;
