@@ -210,6 +210,18 @@ if ! command -v curl >/dev/null 2>&1 && ! command -v wget >/dev/null 2>&1; then
     esac
 fi
 
+# Logos absents de simple-icons : sources officielles des projets (dépôts / sites des distributions)
+#   mageia : emblème officiel (Font Logos) puis mageia.org/about/media
+#   q4os   : dépôt officiel q4os/q4os-branding
+#   antix  : Wikimedia Commons (File:AntiX_logo.png)
+official_urls() {
+    case "$1" in
+        mageia) echo "https://raw.githubusercontent.com/Lukas-W/font-logos/master/vectors/mageia.svg https://www.mageia.org/g/media/logo/mageia-2013.svg" ;;
+        q4os)   echo "https://raw.githubusercontent.com/q4os/q4os-branding/master/logo_q4os/q4oslogo1-singlecolor.svg https://raw.githubusercontent.com/q4os/q4os-branding/master/logo_q4os/q4oslogo1-fullcolor.svg" ;;
+        antix)  echo "https://commons.wikimedia.org/wiki/Special:FilePath/AntiX_logo.png" ;;
+    esac
+}
+
 step "Téléchargement des logos manquants"
 logos_ok=0; logos_missing=""
 for entry in $LOGO_LIST; do
@@ -227,6 +239,19 @@ for entry in $LOGO_LIST; do
             rm -f "$tmp"
         done
     done
+    if [ -z "$found" ]; then
+        for url in $(official_urls "$slug"); do
+            tmp="$WEB_DIR/logos/.$slug.tmp"
+            if download "$url" "$tmp"; then
+                if grep -q "<svg" "$tmp" 2>/dev/null; then
+                    mv -f "$tmp" "$WEB_DIR/logos/$slug.svg"; found=1; break
+                elif [ "$(head -c 4 "$tmp" 2>/dev/null | tail -c 3)" = "PNG" ]; then
+                    mv -f "$tmp" "$WEB_DIR/logos/$slug.png"; found=1; break
+                fi
+            fi
+            rm -f "$tmp"
+        done
+    fi
     if [ -n "$found" ]; then logos_ok=$((logos_ok + 1)); else logos_missing="$logos_missing $slug"; fi
 done
 chmod -R a+rX "$WEB_DIR/logos"
@@ -496,9 +521,9 @@ __SITE_HTML__
     font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--dim);
   }
   .sys, .tab, .foot { color: var(--amber); text-shadow: 0 0 8px rgba(var(--acc-rgb),0.40); }
-  .sys .id { color: var(--cream); text-shadow: none; }
+  .sys .id { color: var(--cream); text-shadow: none; max-width: 100%; overflow-wrap: anywhere; }
   .sys .id b { color: var(--red); font-weight: 400; text-shadow: 0 0 8px rgba(var(--acc-rgb),0.53); }
-  .sys .id #secname:not(:empty)::before { content: "\00a0\00b7\00a0"; color: var(--dim); }
+  .sys .id #secname:not(:empty)::before { content: " \00b7  "; white-space: pre; color: var(--dim); }
   .sys .id i { color: var(--red); font-style: normal; }
   .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; margin-left: 10px; vertical-align: middle; }
   .bars b { width: 3px; background: var(--red); animation: lvl 1.7s steps(1) infinite; }
@@ -510,7 +535,7 @@ __SITE_HTML__
   .hero { position: relative; margin: clamp(40px, 9vw, 96px) 0 clamp(30px, 5vw, 52px); }
   .kicker { margin: 0 0 12px; color: var(--red); font-size: .8rem; letter-spacing: .4em; text-transform: uppercase; }
   h1 {
-    position: relative; margin: 0 0 22px; font: 400 clamp(2.6rem, 11vw, 6.6rem)/.9 var(--cond);
+    position: relative; margin: 0 0 22px; font: 400 clamp(1.7rem, 8.2vw, 5.4rem)/1 var(--cond); white-space: nowrap;
     letter-spacing: .02em; text-transform: uppercase; color: var(--cream);
     text-shadow: 0 0 14px rgba(var(--acc-rgb),0.33), 3px 0 0 var(--red-d), -2px 0 0 #0a2a1066;
   }
@@ -537,19 +562,6 @@ __SITE_HTML__
     background: repeating-linear-gradient(-45deg, #b8e03a 0 6px, #050805 6px 12px);
     -webkit-mask: linear-gradient(to right, #000, transparent); mask: linear-gradient(to right, #000, transparent);
   }
-
-  /* ---------- Détecteur de mouvement ---------- */
-  .tracker { position: absolute; right: 0; top: -8px; width: 172px; }
-  .tracker canvas {
-    display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated;
-    background: #020a04; border: 1px solid rgba(var(--acc-rgb),0.47); box-shadow: 0 0 0 1px #000, 0 0 18px rgba(var(--acc-rgb),0.13) inset;
-  }
-  .tracker small { display: block; margin-top: 6px; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--amber); text-shadow: 0 0 6px rgba(var(--acc-rgb),0.33); }
-  @media (max-width: 760px) { .tracker { position: static; width: 140px; margin: 0 0 22px; } }
-  .alert { color: var(--alert); animation: blink .5s steps(2) infinite; }
-  .snd { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--dim); background: none; border: 1px solid rgba(var(--acc-rgb),0.27); padding: 0 8px; cursor: pointer; }
-  .snd[aria-pressed="true"] { color: var(--amber); border-color: var(--amber); }
-  .snd:focus-visible { outline: 2px dashed var(--red); outline-offset: 2px; }
 
   /* ---------- Secteurs (catégories) ---------- */
   .tabs { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 30px; }
@@ -590,7 +602,7 @@ __SITE_HTML__
     background: repeating-linear-gradient(-45deg, var(--amber) 0 6px, #050805 6px 12px);
   }
   body[data-sector="server"] .panel::after { display: none; }
-  body[data-sector="server"] h1 { letter-spacing: .07em; font-size: clamp(2.3rem, 9.4vw, 5.6rem); }
+  body[data-sector="server"] h1 { letter-spacing: .05em; }
   body[data-sector="server"] .grid { gap: 40px 16px; grid-template-columns: repeat(auto-fill, minmax(214px, 1fr)); }
   body[data-sector="server"] .card { box-shadow: 4px 4px 0 #000, 0 0 0 4px #070c07, 0 0 0 5px rgba(var(--acc-rgb),.7); }
   body[data-sector="server"] .card:hover, body[data-sector="server"] .card:focus-within {
@@ -652,6 +664,13 @@ __SITE_HTML__
   }
   .logo { width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; }
   .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .logo canvas.px { width: 84px; height: 84px; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  /* à la souris, le logo « tourne » à quelques images par seconde, comme un objet 3D de PS1 */
+  .card:hover .logo canvas.px, .card:focus-within .logo canvas.px { animation: spin3d .96s steps(1) infinite; }
+  @keyframes spin3d {
+    0% { transform: scaleX(1); } 12.5% { transform: scaleX(.71); } 25% { transform: scaleX(.12); } 37.5% { transform: scaleX(-.71); }
+    50% { transform: scaleX(-1); } 62.5% { transform: scaleX(-.71); } 75% { transform: scaleX(.12); } 87.5% { transform: scaleX(.71); }
+  }
   .fallback {
     width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center;
     justify-content: center; font-size: 2.3rem; font-weight: 900; color: #fff;
@@ -674,7 +693,7 @@ __SITE_HTML__
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bars b, .intro p::after, .foot b, .tear, h1, .alarm, .alert, .veil::after, .card { animation: none !important; }
+    .bars b, .intro p::after, .foot b, .tear, h1, .alarm, .veil::after, .card, .logo canvas.px { animation: none !important; }
     .alarm { opacity: .6; }
     .card { transition: none; }
   }
@@ -693,12 +712,8 @@ __SITE_HTML__
 
   <section class="hero">
     <p class="kicker" id="kicker">Réseau local &middot; verrouillé</p>
-    <h1 id="title">Miroir <em>ISO</em><br>Linux</h1>
+    <h1 id="title">Miroir <em>ISO</em> Linux</h1>
     <p class="whisper" id="whisper">Ne fais pas de bruit. Prends ce qu'il te faut.</p>
-    <div class="tracker" aria-hidden="true">
-      <canvas id="trk" width="84" height="84"></canvas>
-      <small id="trkinfo">Aucun contact</small>
-    </div>
     <div class="panel intro"><p>Choisis une distribution, puis télécharge son ISO.</p></div>
   </section>
 
@@ -710,7 +725,7 @@ __SITE_HTML__
   </main>
 </div>
 
-<footer class="foot"><span><b>&#9679;</b> Point de sauvegarde &mdash; <span id="count">Chargement…</span></span><span><span id="status">Signal stable</span> &nbsp; <button class="snd" id="snd" type="button" aria-pressed="false" title="Bips du détecteur de mouvement">Son : off</button></span></footer>
+<footer class="foot"><span><b>&#9679;</b> Point de sauvegarde &mdash; <span id="count">Chargement…</span></span><span>Signal stable</span></footer>
 <div class="crt" aria-hidden="true"></div>
 <div id="blackout" aria-hidden="true"></div>
 <div class="tear" id="tear" aria-hidden="true"></div>
@@ -766,6 +781,49 @@ function humanSize(bytes) {
   return n.toFixed(i > 1 ? 1 : 0).replace(".", ",") + " " + u[i];
 }
 
+// ---------- Logos « PS1 » : 28x28 px, 8 niveaux par canal, tramage, ombre portée, relief ----------
+const PX = 28, BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function hexRgb(h) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(h || ""), n = parseInt(m ? m[1] : "888888", 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+// draw(ctx, taille) dessine la source ; renvoie un <canvas> pixelisé (ou null si le navigateur refuse de lire l'image)
+function pixelize(draw, color, forceColor, label) {
+  const c = document.createElement("canvas");
+  c.width = c.height = PX;
+  const x = c.getContext("2d", { willReadFrequently: true });
+  draw(x, PX);
+  let img;
+  try { img = x.getImageData(0, 0, PX, PX); } catch (e) { return null; }
+  const p = img.data;
+  let n = 0, lum = 0, sat = 0;
+  for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 110) {
+    n++; lum += (p[i] + p[i + 1] + p[i + 2]) / 3; sat += Math.max(p[i], p[i + 1], p[i + 2]) - Math.min(p[i], p[i + 1], p[i + 2]);
+  }
+  // un logo sombre et monochrome (cas des icônes simples) prend la couleur de la distribution
+  const mono = !forceColor && n > 0 && lum / n < 90 && sat / n < 40, base = hexRgb(color);
+  const mask = new Uint8Array(PX * PX), out = x.createImageData(PX, PX), o = out.data, STEP = 255 / 7;
+  for (let yy = 0; yy < PX; yy++) for (let xx = 0; xx < PX; xx++) {
+    const i = (yy * PX + xx) * 4;
+    if (p[i + 3] < 110) continue;
+    mask[yy * PX + xx] = 1;
+    const sh = mono ? 1.15 - .5 * (yy / PX) : 1;                     // faux éclairage : clair en haut, sombre en bas
+    const src = mono ? base : [p[i], p[i + 1], p[i + 2]];
+    const d = (BAYER[(yy & 3) * 4 + (xx & 3)] - 7.5) * 3.4;
+    for (let k = 0; k < 3; k++) o[i + k] = Math.max(0, Math.min(7, Math.round((src[k] * sh + d) / STEP))) * STEP;
+    o[i + 3] = 255;
+  }
+  for (let yy = 1; yy < PX; yy++) for (let xx = 1; xx < PX; xx++) {   // ombre portée décalée d'un pixel
+    if (!mask[yy * PX + xx] && mask[(yy - 1) * PX + xx - 1]) {
+      const i = (yy * PX + xx) * 4; o[i] = 20; o[i + 1] = 22; o[i + 2] = 28; o[i + 3] = 255;
+    }
+  }
+  x.clearRect(0, 0, PX, PX);
+  x.putImageData(out, 0, 0);
+  c.className = "px"; c.setAttribute("role", "img"); c.setAttribute("aria-label", label);
+  return c;
+}
+
 function logoNode(d) {
   const wrap = document.createElement("div");
   wrap.className = "logo";
@@ -773,13 +831,31 @@ function logoNode(d) {
   img.alt = d.name;
   img.src = `logos/${d.slug}.svg`;
   let triedPng = false;
+  img.onload = () => {
+    const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
+    const c = pixelize((x, N) => {
+      const box = N - 4, w = ratio >= 1 ? box : box * ratio, h = ratio >= 1 ? box / ratio : box;
+      x.imageSmoothingEnabled = true; x.drawImage(img, (N - w) / 2, (N - h) / 2, w, h);
+    }, d.color, false, d.name);
+    if (c) wrap.replaceChildren(c);                                  // sinon on garde l'image d'origine
+  };
   img.onerror = () => {
     if (!triedPng) { triedPng = true; img.src = `logos/${d.slug}.png`; return; }
+    const letter = d.name.charAt(0).toUpperCase();
+    const c = pixelize((x, N) => {                                   // pas de logo : octogone + lettre, en basse résolution
+      x.fillStyle = d.color; x.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const a = (k + .5) * Math.PI / 4, px = N / 2 + Math.cos(a) * (N / 2 - 1.5), py = N / 2 + Math.sin(a) * (N / 2 - 1.5);
+        k ? x.lineTo(px, py) : x.moveTo(px, py);
+      }
+      x.closePath(); x.fill();
+      x.fillStyle = "#fff"; x.font = "bold 17px monospace"; x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText(letter, N / 2, N / 2 + 1);
+    }, d.color, true, d.name);
     wrap.innerHTML = "";
+    if (c) { wrap.appendChild(c); return; }
     const fb = document.createElement("div");
-    fb.className = "fallback";
-    fb.style.background = d.color;
-    fb.textContent = d.name.charAt(0).toUpperCase();
+    fb.className = "fallback"; fb.style.background = d.color; fb.textContent = letter;
     wrap.appendChild(fb);
   };
   wrap.appendChild(img);
@@ -1256,98 +1332,10 @@ async function load() {
   })(0);
 })();
 
-// ---------- Détecteur de mouvement, coupures de courant, bips (désactivés par défaut) ----------
+// ---------- Coupures de courant : quelques clignotements rapides, à intervalles irréguliers ----------
 (function () {
-  const cv = document.getElementById("trk");
-  if (!cv || !cv.getContext) return;
-  const g = cv.getContext("2d"), S = 84, C = S / 2;
-  const info = document.getElementById("trkinfo"), status = document.getElementById("status");
-  const snd = document.getElementById("snd"), black = document.getElementById("blackout");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let AMB = ACC.desktop;
-  let blips = [], nextSpawn = 2, lastAng = 0, audio = null, alertUntil = 0;
-
-  function beep(freq) {
-    if (!audio) return;
-    try {
-      const o = audio.createOscillator(), v = audio.createGain();
-      o.type = "sine"; o.frequency.value = freq;
-      v.gain.setValueAtTime(.0001, audio.currentTime);
-      v.gain.exponentialRampToValueAtTime(.05, audio.currentTime + .01);
-      v.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .16);
-      o.connect(v).connect(audio.destination); o.start(); o.stop(audio.currentTime + .18);
-    } catch (e) {}
-  }
-  snd.addEventListener("click", () => {
-    const on = snd.getAttribute("aria-pressed") !== "true";
-    snd.setAttribute("aria-pressed", on); snd.textContent = on ? "Son : on" : "Son : off";
-    if (on && !audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
-    if (on) beep(660);
-  });
-
-  window.addEventListener("isodark", () => {
-    blips.push({ a: Math.random() * 6.2832, r: 26, hit: null }); nextSpawn += 8;
-  });
-
-  function draw(t) {
-    AMB = ACC[document.body.dataset.sector || "desktop"];
-    g.fillStyle = "#020a04"; g.fillRect(0, 0, S, S);
-    g.strokeStyle = `rgba(${AMB},.28)`; g.lineWidth = 1;
-    [14, 28, 41].forEach(r => { g.beginPath(); g.arc(C, C, r, 0, 6.2832); g.stroke(); });
-    g.beginPath(); g.moveTo(C, 0); g.lineTo(C, S); g.moveTo(0, C); g.lineTo(S, C); g.stroke();
-
-    const ang = reduce ? 1 : (t * 1.15) % 6.2832;
-    for (let k = 0; k < 14; k++) {                                   // traînée du balayage
-      const a = ang - k * .045;
-      g.strokeStyle = `rgba(${AMB},${(.55 - k * .04).toFixed(2)})`;
-      g.beginPath(); g.moveTo(C, C); g.lineTo(C + Math.cos(a) * 42, C + Math.sin(a) * 42); g.stroke();
-    }
-
-    blips.forEach(b => {
-      if (!reduce) {
-        const passed = lastAng > ang ? (b.a >= lastAng || b.a <= ang) : (b.a >= lastAng && b.a <= ang);
-        if (passed) {                                                // le balayage touche le contact
-          b.hit = t;
-          beep(520 + (42 - b.r) * 14);
-          if (b.r < 22) { alertUntil = t + 2.6; }
-        }
-      }
-      const age = t - (b.hit ?? -9);
-      if (age < 2.2) {
-        g.fillStyle = `rgba(${AMB},${(1 - age / 2.2).toFixed(2)})`;
-        const x = Math.round(C + Math.cos(b.a) * b.r), y = Math.round(C + Math.sin(b.a) * b.r);
-        g.fillRect(x - 1, y - 1, 3, 3);
-      }
-    });
-    g.fillStyle = "#fff"; g.fillRect(C - 1, C - 1, 3, 3);            // vous
-    lastAng = ang;
-  }
-
-  let last = 0, prev = 0;
-  function loop(ms) {
-    const t = ms / 1000;
-    if (ms - last >= 66) {
-      last = ms; const dt = t - prev; prev = t;
-      if (!reduce) {
-        blips.forEach(b => { b.r -= .55 * dt; });
-        blips = blips.filter(b => b.r > 5);
-        if (t > nextSpawn && blips.length < 3) {
-          blips.push({ a: Math.random() * 6.2832, r: 36 + Math.random() * 6, hit: null });
-          nextSpawn = t + 7 + Math.random() * 12;
-        }
-      }
-      draw(t);
-      const near = blips.reduce((m, b) => Math.min(m, b.r), 99);
-      info.textContent = near === 99 ? "Aucun contact" : "Contact : " + Math.round(near * .5) + " m";
-      if (t < alertUntil) { status.textContent = "Mouvement détecté"; status.className = "alert"; }
-      else if (status.className) { status.textContent = "Signal stable"; status.className = ""; }
-    }
-    if (!reduce) requestAnimationFrame(loop);
-  }
-  if (reduce) { blips = [{ a: 4, r: 30, hit: 0 }]; draw(.2); return; }
-  requestAnimationFrame(loop);
-
-  // coupures de courant : deux à trois clignotements rapides, à intervalles irréguliers
+  const black = document.getElementById("blackout");
+  if (!black || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   function brownout() {
     const seq = [[.6, 70], [0, 90], [.35, 60], [0, 400]];
     let i = 0;
