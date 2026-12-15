@@ -191,7 +191,7 @@ Quelques notions de base suffisent : ouvrir un terminal et copier-coller des com
 <details>
 <summary><b>Combien d'espace disque faut-il prévoir ?</b></summary>
 <br>
-Cela dépend du nombre de distributions téléchargées. Une ISO fait en général de 1 à 5 Go, prévoyez donc largement.
+Cela dépend du nombre de distributions téléchargées. Une ISO fait en général de 1 à 5 Go, prévoyez donc large.
 </details>
 
 <details>
