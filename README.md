@@ -28,22 +28,23 @@ L'installation est automatique et se fait sur un ordinateur sous **Linux**, grâ
  
 Ce projet a été réalisé avec l'aide de l'IA.
 
-
-**Les isos linux télécharger** \
+**Les ISO Linux téléchargées** \
    <ins> _Linux Stable :_</ins> \
     - AntiX \
     - Debian \
     - Fedora \
     - Mageia linux \
     - Q4OS Trinity \
-     <img width="1388" height="824" alt="image" src="https://github.com/user-attachments/assets/7abe8f24-f43e-4e04-85d4-7452da9c38db" />     
+     <img width="1388" height="824" alt="Liste des ISO Linux stables" src="https://github.com/user-attachments/assets/7abe8f24-f43e-4e04-85d4-7452da9c38db" /> \
+     *Figure 1 : les distributions Linux stables proposées par l'outil* \
     <ins>_Serveur :_</ins> \
     - Alpine Linux \
     - OpenMediaVault \
     - Proxmox \
     - Rocky Linux \
-    - TrueNas \ 
-    <img width="1409" height="940" alt="image" src="https://github.com/user-attachments/assets/58b7b42a-4763-45ff-bf76-ac0b46580183" /> 
+    - TrueNas \
+    <img width="1409" height="940" alt="Liste des ISO Linux pour serveur" src="https://github.com/user-attachments/assets/58b7b42a-4763-45ff-bf76-ac0b46580183" /> \
+    *Figure 2 : les distributions Linux orientées serveur* \
    <ins>_Linux Rolling Release :_ </ins>\
     - Archlinux \
     - Cachy OS \
@@ -51,8 +52,5 @@ Ce projet a été réalisé avec l'aide de l'IA.
     - Solus \
     - Tails \
     - Void linux \
-  <img width="1346" height="956" alt="image" src="https://github.com/user-attachments/assets/312fac5d-0dea-4cf3-8c30-123930bea784" />
-
-
-    
-
+  <img width="1346" height="956" alt="Liste des ISO Linux en rolling release" src="https://github.com/user-attachments/assets/312fac5d-0dea-4cf3-8c30-123930bea784" /> \
+  *Figure 3 : les distributions Linux en rolling release (mises à jour continues)*
