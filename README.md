@@ -15,18 +15,14 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - FreeBSD \
     - GhostBSD \
     - Mageia \
-
-     <img width="1388" height="824" alt="image" src="https://github.com/user-attachments/assets/7abe8f24-f43e-4e04-85d4-7452da9c38db" />
-    
+     <img width="1388" height="824" alt="image" src="https://github.com/user-attachments/assets/7abe8f24-f43e-4e04-85d4-7452da9c38db" /> \    
     <ins>_Serveur :_</ins> \
     - Alpine Linux \
     - OpenMediaVault \
     - Proxmox \
     - TrueNas \
     - Rocky Linux
-
-    <img width="1409" height="940" alt="image" src="https://github.com/user-attachments/assets/58b7b42a-4763-45ff-bf76-ac0b46580183" />
-
+    <img width="1409" height="940" alt="image" src="https://github.com/user-attachments/assets/58b7b42a-4763-45ff-bf76-ac0b46580183" /> \
    <ins>_Linux Rolling Release :_ </ins>\
     - Archlinux \
     - Cachy OS \
