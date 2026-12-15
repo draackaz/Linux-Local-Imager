@@ -98,7 +98,7 @@ Les distributions sont classées en trois catégories.
 
 ### Ce qu'il vous faut
 
-- 🐧 Un ordinateur ou un serveur sous **Linux**
+- 🐧 Un ordinateur ou un serveur sous **Debian**
 - 🔑 Un accès **administrateur** (compte `root` ou commande `sudo`)
 - 🌐 Une **connexion internet** pour télécharger les ISO
 - 💽 **Beaucoup d'espace disque** : une ISO pèse souvent plusieurs gigaoctets
