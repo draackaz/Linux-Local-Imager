@@ -15,7 +15,19 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - FreeBSD \
     - GhostBSD \
     - Mageia \
-    <ins>_Linux Rolling Release :_ </ins>\
+
+     <img width="1388" height="824" alt="image" src="https://github.com/user-attachments/assets/7abe8f24-f43e-4e04-85d4-7452da9c38db" />
+    
+    <ins>_Serveur :_</ins> \
+    - Alpine Linux \
+    - OpenMediaVault \
+    - Proxmox \
+    - TrueNas \
+    - Rocky Linux
+
+    <img width="1409" height="940" alt="image" src="https://github.com/user-attachments/assets/58b7b42a-4763-45ff-bf76-ac0b46580183" />
+
+   <ins>_Linux Rolling Release :_ </ins>\
     - Archlinux \
     - Cachy OS \
     - Nix OS KDE \
@@ -23,12 +35,9 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - Tails \
     - Void linux \
     - Gentoo \
-    <ins>_Serveur :_</ins> \
-    - Alpine Linux \
-    - OpenMediaVault \
-    - Proxmox \
-    - TrueNas \
-    - Rocky Linux
+
+  <img width="1346" height="956" alt="image" src="https://github.com/user-attachments/assets/312fac5d-0dea-4cf3-8c30-123930bea784" />
+
+
     
 
-<img width="1297" height="1006" alt="image" src="https://github.com/user-attachments/assets/1af98021-9a36-4991-b8f1-beb16b405d40" />
