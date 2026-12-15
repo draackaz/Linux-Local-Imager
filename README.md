@@ -4,8 +4,9 @@
 
 **Récupérez et tenez à jour automatiquement vos images Linux, depuis une simple page web.**
 
-![Plateforme](https://img.shields.io/badge/plateforme-Linux-FCC624?logo=linux&logoColor=black)
+![Plateforme](https://img.shields.io/badge/plateforme-Debian-A81D33?logo=debian&logoColor=white)
 ![Usage](https://img.shields.io/badge/usage-réseau%20local-blue)
+![Licence](https://img.shields.io/badge/licence-GPL--2.0-green)
 ![Créé avec l'IA](https://img.shields.io/badge/créé%20avec-IA-8A2BE2)
 
 </div>
@@ -18,8 +19,9 @@
 - [Avertissement de sécurité](#️-avertissement-de-sécurité)
 - [Fonctionnalités](#-fonctionnalités)
 - [Les ISO Linux téléchargées](#-les-iso-linux-téléchargées)
+- [Contenu du dépôt](#-contenu-du-dépôt)
 - [Installation](#-installation)
-- [Utilisation](#-utilisation)
+- [Utilisation](#️-utilisation)
 - [Mises à jour automatiques](#-mises-à-jour-automatiques)
 - [Petit lexique](#-petit-lexique)
 - [Questions fréquentes](#-questions-fréquentes)
@@ -94,6 +96,17 @@ Les distributions sont classées en trois catégories.
 
 ---
 
+## 📂 Contenu du dépôt
+
+```text
+Linux-Local-Imager/
+├── Script-installation/   # Les deux scripts d'installation
+├── LICENSE                # Licence GPL-2.0
+└── README.md              # Ce fichier
+```
+
+---
+
 ## 🚀 Installation
 
 ### Ce qu'il vous faut
@@ -102,12 +115,19 @@ Les distributions sont classées en trois catégories.
 - 🔑 Un accès **administrateur** (compte `root` ou commande `sudo`)
 - 🌐 Une **connexion internet** pour télécharger les ISO
 - 💽 **Beaucoup d'espace disque** : une ISO pèse souvent plusieurs gigaoctets
+- 📦 L'outil **Git** pour récupérer le projet (`sudo apt install git`)
 
 ### Étape 1 : récupérer le projet
 
 ```bash
 git clone https://github.com/draackaz/Linux-Local-Imager.git
-cd Linux-Local-Imager
+cd Linux-Local-Imager/Script-installation
+```
+
+Les deux scripts d'installation se trouvent dans ce dossier. Pour les voir :
+
+```bash
+ls
 ```
 
 ### Étape 2 : lancer les deux scripts
@@ -119,7 +139,7 @@ L'installation repose sur **deux scripts** (de petits programmes) à lancer dans
 | 1️⃣ | Met en place le **site web** de l'outil, c'est-à-dire la page depuis laquelle vous l'utilisez. | `sudo bash <nom-du-script-site>.sh` |
 | 2️⃣ | **Télécharge les ISO** et programme leur **mise à jour automatique**. | `sudo bash <nom-du-script-iso>.sh` |
 
-> 💡 Remplacez `<nom-du-script-site>` et `<nom-du-script-iso>` par les noms réels des fichiers présents dans le dépôt.
+> 💡 Remplacez `<nom-du-script-site>` et `<nom-du-script-iso>` par les noms des fichiers affichés par la commande `ls`.
 
 ---
 
@@ -129,7 +149,7 @@ L'installation repose sur **deux scripts** (de petits programmes) à lancer dans
 2. Rendez-vous à l'adresse de l'outil : `http://<adresse-ip-de-la-machine>:<port>`
 3. Parcourez les distributions disponibles et récupérez l'ISO dont vous avez besoin.
 
-> 💡 Pour connaître l'adresse IP de la machine, tapez `hostname -I` dans un terminal Linux.
+> 💡 Pour connaître l'adresse IP de la machine, tapez `hostname -I` dans un terminal.
 
 ---
 
@@ -144,6 +164,7 @@ Le second script programme une **tâche automatique** : vos ISO sont régulière
 | Terme | Explication simple |
 |-------|--------------------|
 | **Linux** | Un système d'exploitation libre, alternative à Windows ou macOS. |
+| **Debian** | Une distribution Linux réputée pour sa stabilité, sur laquelle fonctionne cet outil. |
 | **Distribution** | Une « version » de Linux, avec son style et ses outils (Debian, Fedora…). |
 | **ISO** | Un fichier qui contient tout ce qu'il faut pour installer un système. |
 | **Script** | Un petit programme qui exécute automatiquement une série d'actions. |
@@ -158,13 +179,13 @@ Le second script programme une **tâche automatique** : vos ISO sont régulière
 <details>
 <summary><b>Puis-je l'installer sur un serveur accessible depuis internet ?</b></summary>
 <br>
-Ce n'est pas recommandé. L'outil a été créé avec l'aide d'une IA et sa sécurité n'a pas été prouvée. Gardez-le sur votre réseau personnel.
+Ce n'est pas recommandé. L'outil a été créé avec l'aide d'une IA et sa sécurité n'a pas été éprouvée. Gardez-le sur votre réseau personnel.
 </details>
 
 <details>
 <summary><b>Faut-il des connaissances en informatique ?</b></summary>
 <br>
-Quelques notions de base suffisent : ouvrir un terminal Linux et copier-coller des commandes.
+Quelques notions de base suffisent : ouvrir un terminal et copier-coller des commandes.
 </details>
 
 <details>
@@ -176,7 +197,7 @@ Cela dépend du nombre de distributions téléchargées. Une ISO fait en génér
 <details>
 <summary><b>Quel système d'exploitation faut-il pour installer l'outil ?</b></summary>
 <br>
-Un ordinateur sous Linux. L'outil n'est pas prévu pour Windows ou macOS.
+Un ordinateur sous <b>Debian</b>. L'outil n'est pas prévu pour Windows ou macOS.
 </details>
 
 ---
@@ -192,7 +213,7 @@ Les suggestions et corrections sont les bienvenues :
 
 ## 📄 Licence
 
-Licence à préciser : ajoutez un fichier `LICENSE` au dépôt (par exemple MIT) pour indiquer ce que les autres ont le droit de faire avec ce projet.
+Ce projet est distribué sous licence **GNU GPL v2.0**. Le texte complet est disponible dans le fichier [LICENSE](LICENSE).
 
 ---
 
