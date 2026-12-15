@@ -158,7 +158,7 @@ Le second script programme une **tâche automatique** : vos ISO sont régulière
 <details>
 <summary><b>Puis-je l'installer sur un serveur accessible depuis internet ?</b></summary>
 <br>
-Ce n'est pas recommandé. L'outil a été créé avec l'aide d'une IA et sa sécurité n'a pas été éprouvée. Gardez-le sur votre réseau personnel.
+Ce n'est pas recommandé. L'outil a été créé avec l'aide d'une IA et sa sécurité n'a pas été prouvée. Gardez-le sur votre réseau personnel.
 </details>
 
 <details>
