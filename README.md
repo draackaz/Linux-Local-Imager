@@ -18,17 +18,16 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
     - Alpine Linux \
     - OpenMediaVault \
     - Proxmox \
-    - TrueNas \
-    - Rocky Linux
+    - Rocky Linux \
+    - TrueNas \ 
     <img width="1409" height="940" alt="image" src="https://github.com/user-attachments/assets/58b7b42a-4763-45ff-bf76-ac0b46580183" /> 
    <ins>_Linux Rolling Release :_ </ins>\
     - Archlinux \
     - Cachy OS \
-    - Nix OS KDE \
+    - Gentoo \
     - Solus \
     - Tails \
     - Void linux \
-    - Gentoo \
   <img width="1346" height="956" alt="image" src="https://github.com/user-attachments/assets/312fac5d-0dea-4cf3-8c30-123930bea784" />
 
 
