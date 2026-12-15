@@ -8,11 +8,11 @@ Cette outil s'installe automatiquement sur linux gràce à deux scripts, l'un pe
 
 **Les isos linux télécharger** \
    <ins> _Linux Stable :_</ins> \
-    - Debian \
-    - Fedora KDE \
     - AntiX \
+    - Debian \
+    - Fedora \
+    - Mageia linux \
     - Q4OS Trinity \
-    - Mageia \
      <img width="1388" height="824" alt="image" src="https://github.com/user-attachments/assets/7abe8f24-f43e-4e04-85d4-7452da9c38db" />     
     <ins>_Serveur :_</ins> \
     - Alpine Linux \
