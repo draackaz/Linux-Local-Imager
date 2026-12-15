@@ -79,19 +79,19 @@ Les distributions sont classées en trois catégories.
 <p align="center">
   <img width="1388" height="824" alt="Liste des ISO Linux stables" src="https://github.com/user-attachments/assets/7abe8f24-f43e-4e04-85d4-7452da9c38db" />
   <br>
-  <em>Figure 1 : les distributions Linux stables proposées par l'outil</em>
+  <em>Capture 1 : les distributions Linux stables proposées par l'outil</em>
 </p>
 
 <p align="center">
   <img width="1409" height="940" alt="Liste des ISO Linux pour serveur" src="https://github.com/user-attachments/assets/58b7b42a-4763-45ff-bf76-ac0b46580183" />
   <br>
-  <em>Figure 2 : les distributions Linux orientées serveur</em>
+  <em>Capture 2 : les distributions Linux orientées serveur</em>
 </p>
 
 <p align="center">
   <img width="1346" height="956" alt="Liste des ISO Linux en rolling release" src="https://github.com/user-attachments/assets/312fac5d-0dea-4cf3-8c30-123930bea784" />
   <br>
-  <em>Figure 3 : les distributions Linux en rolling release (mises à jour continues)</em>
+  <em>Capture 3 : les distributions Linux en rolling release (mises à jour continues)</em>
 </p>
 
 ---
