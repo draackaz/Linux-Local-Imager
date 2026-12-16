@@ -179,7 +179,7 @@ Le second script programme une **tâche automatique** : vos ISO sont régulière
 <details>
 <summary><b>Puis-je l'installer sur un serveur accessible depuis internet ?</b></summary>
 <br>
-Ce n'est pas recommandé. L'outil a été créé avec l'aide d'une IA et sa sécurité n'a pas été éprouvée. Gardez-le sur votre réseau personnel.
+Ce n'est pas recommandé. Linux-Local-Imager a été créé avec l'aide d'une IA et sa sécurité n'a pas été prouvée. Gardez-le sur votre réseau personnel.
 </details>
 
 <details>
@@ -191,7 +191,7 @@ Quelques notions de base suffisent : ouvrir un terminal et copier-coller des com
 <details>
 <summary><b>Combien d'espace disque faut-il prévoir ?</b></summary>
 <br>
-Cela dépend du nombre de distributions téléchargées. Une ISO fait en général de 1 à 5 Go, prévoyez donc large.
+Cela dépend du nombre de distributions téléchargées. Une image ISO pesant généralement entre 1 et 5 Go, prévoyez une cinquantaine de gigaoctets d'espace de stockage.
 </details>
 
 <details>
