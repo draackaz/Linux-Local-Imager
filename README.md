@@ -50,7 +50,7 @@ Une image Linux est un fichier qui permet d'installer le système d'exploitation
 > [!WARNING]
 > Cet outil est conçu pour être utilisé **uniquement sur un réseau personnel** (par exemple, chez vous, derrière votre box internet).
 >
-> Il a été créé avec l'aide d'une intelligence artificielle et sa sécurité n'a pas été éprouvée. Par précaution, **il est déconseillé de l'installer sur un serveur distant**, c'est-à-dire un ordinateur situé ailleurs et accessible depuis internet.
+> Il a été créé avec l'aide d'une intelligence artificielle et sa sécurité n'a pas été prouvée. Par précaution, **il est déconseillé de l'installer sur un serveur distant**, c'est-à-dire un ordinateur situé ailleurs et accessible depuis internet.
 
 ---
 
