@@ -79,7 +79,7 @@ Les distributions sont classées en trois catégories.
 <p align="center">
   <img width="1388" height="824" alt="Liste des ISO Linux stables" src="https://github.com/user-attachments/assets/7abe8f24-f43e-4e04-85d4-7452da9c38db" />
   <br>
-  <em>Capture 1 : les distributions Linux stables proposées par l'outil</em>
+  <em>Capture 1 : les distributions Linux stables </em>
 </p>
 
 <p align="center">
