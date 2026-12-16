@@ -78,7 +78,7 @@ cd Linux-Local-Imager/Script-installation
 
 Depuis un navigateur de votre réseau : `http://<adresse-ip-de-la-machine>:<port>`
 
-> 💡 Pour connaître l'adresse IP de la machine, tapez `hostname -I`.
+> 💡 Pour connaître l'adresse IP de la machine, tapez `ip a`.
 
 ---
 
