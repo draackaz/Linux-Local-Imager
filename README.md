@@ -21,7 +21,7 @@
 ## ⚠️ À savoir avant de commencer
 
 > [!WARNING]
-> Cet outil est fait pour un **réseau personnel** (chez vous, derrière votre box). Il a été créé avec l'aide d'une IA et sa sécurité n'a pas été éprouvée : **ne l'installez pas sur un serveur accessible depuis internet**.
+> Cet outil est fait pour un **réseau personnel** (chez vous, derrière votre box). Il a été créé avec l'aide d'une IA et sa sécurité n'a pas été prouvée : **ne l'installez pas sur un serveur accessible depuis internet**.
 
 ---
 
